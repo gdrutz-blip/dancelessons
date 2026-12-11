@@ -90,11 +90,26 @@ def index_page():
 
 ROUTINE = [
     ('Setup', '3 min', 'Desks to the perimeter. Class stands in 3 circles of about 10.'),
-    ('Circle', '7 min', 'Lessons 1–4: a familiar game with a dance twist, then a game that teaches the week’s focus. From Lesson 5: the Class Phrase is the warm-up (about 3 min), then one focus game (about 4 min). No third activity, so Build and Sharing keep their time.'),
+    ('Circle', '7 min', 'Lessons 1–4: one physical theatre warm-up that teaches the week’s focus (Complete the Image, Soft Focus Walk, 7 Levels of Tension). From Lesson 5: the Class Phrase (about 3 min), then one drama-based focus exercise (about 4 min, hard stop). No third activity, so Build and Sharing keep their time.'),
     ('Challenge', '3 min', 'Goal and success criteria on the board. Demo under 60 seconds. Run the randomizer; groups have 10 seconds to get to their spot. Give each group its prompt by number.'),
     ('Build', '15 min', 'Call the build steps out loud as they work. One coaching tip per group. Watch your 5–8 spotlight students.'),
     ('Sharing', '9 min', 'Last practice (2 min), share (5 min), close (2 min): name 2 great moments. Say what you saw, not who did it, if a student would be uncomfortable being named.'),
     ('Reset', '3 min', '“Reset!” Desks back to their marks.'),
+]
+
+DRAMA = [
+    ('Tableau', 'Shape, held for counts (Lesson 1)'),
+    ('Blocking', 'Pathways and directions (Lesson 2)'),
+    ('Slow motion, freeze-frame', 'Tempo (Lesson 3)'),
+    ('Levels of tension', 'Energy (Lesson 4)'),
+    ('Chorus', 'Unison and flocking (Lesson 5)'),
+    ('Character gestures', 'Gesture phrase (Lesson 6)'),
+    ('Machine', 'Canon and accumulation (Lesson 7)'),
+    ('Status', 'Relationship, call and response (Lesson 8)'),
+    ('Genre switch', 'Theme and variation (Lesson 9)'),
+    ('Wordless scene', 'Narrative dance (Lesson 15)'),
+    ('Symbol', 'Motif (Lesson 16)'),
+    ('Devised piece', 'Dance for Change (Lessons 17–19)'),
 ]
 
 SHARING = [
@@ -124,6 +139,7 @@ EXPECT = [
 
 def overview_page():
     routine = ''.join(f'<div class="prow"><dt>{esc(a)}<br><span class="mins">{esc(b)}</span></dt><dd>{esc(c)}</dd></div>' for a, b, c in ROUTINE)
+    drama = ''.join(f'<div class="prow"><dt>{esc(a)}</dt><dd>{esc(c)}</dd></div>' for a, c in DRAMA)
     sharing = ''.join(f'<div class="prow"><dt>{esc(a)}</dt><dd>{esc(b)}</dd></div>' for a, b in SHARING)
     access = ''.join(f'<div class="prow"><dt>{esc(a)}</dt><dd>{esc(b)}</dd></div>' for a, b in ACCESS)
     expect = ''.join(f'<div class="prow"><dt>{esc(a)}</dt><dd>{esc(b)}</dd></div>' for a, b in EXPECT)
@@ -135,9 +151,13 @@ def overview_page():
     return f'''<!doctype html><html lang="en"><head>{HEAD}<title>Unit overview · Grade 8 Dance</title></head>
 <body class="index-page">{bar_index("Grade 8 Dance")}
 <main class="wrap idx ov"><div class="titlerow"><p class="eyebrow">Dance</p><h1>Unit overview</h1></div>
-<p class="lead">16 core lessons plus 3 optional ones, one a week, same routine as drama. Once March Break, PA days, holidays, snow days and grad prep come out of February to June, expect about 15–16 dance periods, so plan on the core lessons and add Chance Dance, Social &amp; Line Dance or Story in Motion when you have a spare week. No Class Phrase step and no culminating step lives in an optional lesson, so skipping one breaks nothing.</p>
+<p class="lead">16 core lessons plus 3 optional ones, one a week, same routine as drama. Once March Break, PA days, holidays, snow days and grad prep come out of February to June, expect about 15–16 dance periods, so plan on the core lessons and add Chance Dance, Social &amp; Line Dance or Dance on Screen when you have a spare week. No Class Phrase step and no culminating step lives in an optional lesson, so skipping one breaks nothing.</p>
 
 <section class="sec"><h2>Weekly routine (40 min)</h2><dl class="plan">{routine}</dl></section>
+
+<section class="sec"><h2>Dance for drama teachers</h2>
+<p>This unit is built as physical theatre. Every dance idea starts from a drama tool you already teach, and each lesson’s Teacher notes open with a “Drama link”. You don’t need to dance well to teach it: demo with 2 volunteers while you count, let clips and students who dance model style, and ask the drama questions (who, where, why, what changes). Your job is the one you had in drama: call the counts, coach choices and keep it safe. If you lose the count, call “5, 6, 7, 8” and start again.</p>
+<dl class="plan"><div class="prow"><dt>In drama</dt><dd><b>In dance</b></dd></div>{drama}</dl></section>
 
 <section class="sec"><h2>The Class Phrase</h2>
 <p>The class goal, like Ensemble Count in drama. It is 4 eight-counts (32 counts), short enough to remember from one week to the next. Lesson 5 teaches eight-count 1, and Lessons 6, 7 and 8 each add one, taken from a move you saw in the last lesson’s sharing. From then on it is the warm-up at the start of every Circle: run it, then try it at half time, facing a new wall, or with a sharper ending. Pick one instrumental track for it and keep it all unit. At the showcase the whole class dances it together, all at once, with no audience.</p></section>
@@ -147,8 +167,8 @@ def overview_page():
 <section class="sec"><h2>Sharing formats</h2><p>Low-key only: no solos unless a student chooses one, and no whole-class performances. Use carousels with a reluctant class.</p><dl class="plan">{sharing}</dl></section>
 
 <section class="sec"><h2>Culminating task: Dance for Change</h2>
-<p>Random groups devise a 30–45 second dance (8–12 eight-counts) about an issue that matters to them (Lesson 17), refine it with peer feedback (Lesson 18), and share it in a half-and-half carousel (Lesson 19). Groups bring their own issue first, with your approval, and the list in Lesson 17 is the backup. They build from moves they already own (the Class Phrase, their motif, gesture phrases), so nobody starts from zero.</p>
-<dl class="plan"><div class="prow"><dt>A1</dt><dd>Beginning, middle and end; at least 2 choreography tools; music that supports the message.</dd></div>
+<p>Random groups devise a 30–45 second dance (8–12 eight-counts) about an issue that matters to them (Lesson 17), refine it with peer feedback (Lesson 18), and share it in a half-and-half carousel (Lesson 19). Groups bring their own issue first, with your approval, and the list in Lesson 17 is the backup. They build from moves they already own (the Class Phrase, their motif, tableaux and slow motion, gesture phrases), so nobody starts from zero.</p>
+<dl class="plan"><div class="prow"><dt>A1</dt><dd>Beginning, middle and end; at least 2 choreography or physical theatre tools; music that supports the message.</dd></div>
 <div class="prow"><dt>A2</dt><dd>Feedback that names a dance term and its effect; a personal strength and goal.</dd></div>
 <div class="prow"><dt>A3</dt><dd>Choices that draw on forms from the unit (social, street, screen, community dance).</dd></div></dl></section>
 
