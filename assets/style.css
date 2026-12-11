@@ -95,3 +95,4 @@ body.split .crit ul,body.split .build ol{gap:9px}
 .map a{color:var(--navy)}
 .lead a{color:var(--orange);font-weight:700}
 @media (max-width:700px){.ov .prow{flex-direction:column;gap:2px}.ov .prow dt{flex:none}}
+.lcard h3 .opt{display:inline-block;margin-left:8px;padding:1px 8px;border-radius:10px;background:#efe6d6;color:#5b5f7a;font-size:13px;font-weight:600;vertical-align:middle}

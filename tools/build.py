@@ -55,7 +55,7 @@ def lesson_page(i, l):
 <button class="btn tgl" id="tn" aria-pressed="false" title="Teacher notes (N)">Teacher notes</button>
 <button class="btn tgl" id="tr" aria-pressed="false" title="Randomizer (R)">Randomizer</button></header>
 <div class="stage"><main class="lesson" id="lesson"><div class="wrap">
-<div class="titlerow"><p class="eyebrow">Dance · Lesson {i + 1}</p><h1>{esc(l['title'])}</h1></div>
+<div class="titlerow"><p class="eyebrow">Dance · Lesson {i + 1}{' · Optional' if l.get('opt') else ''}</p><h1>{esc(l['title'])}</h1></div>
 <div class="cols"><div class="col">
 <section class="card goal"><p class="label">Learning goal</p><p class="goaltext">{esc(l['goal'])}</p></section>
 <section class="card crit"><p class="label">Success criteria</p><ul>{crit}</ul></section></div>
@@ -79,18 +79,18 @@ def index_page():
         cards = ''
         for i, l in enumerate(LESSONS):
             if l['sec'] == j:
-                cards += f'<a class="lcard" href="{l["id"]}.html"><h3>{i + 1}. {esc(l["title"])}</h3><p>{esc(l["goal"])}</p></a>'
+                cards += f'<a class="lcard" href="{l["id"]}.html"><h3>{i + 1}. {esc(l["title"])}{'<span class="opt">Optional</span>' if l.get('opt') else ''}</h3><p>{esc(l["goal"])}</p></a>'
         secs += f'<section class="sec"><h2>{esc(name)}</h2><p class="blurb">{esc(blurb)}</p><div class="grid">{cards}</div></section>'
     return f'''<!doctype html><html lang="en"><head>{HEAD}<title>Grade 8 Dance</title></head>
 <body class="index-page">{bar_index("Grade 8 Dance")}
 <main class="wrap idx"><div class="titlerow"><p class="eyebrow">Dance</p><h1>Lessons</h1></div>
-<p class="lead">Pick a lesson. Each page has the goal, success criteria and challenge for the board. Turn on <b>Randomizer</b> to split the screen, and <b>Teacher notes</b> for the plan, group prompts and music. The <a href="overview.html">unit overview</a> has the weekly routine, the Class Phrase and the culminating task.</p>
+<p class="lead">Pick a lesson. Each page has the goal, success criteria and challenge for the board. Turn on <b>Randomizer</b> to split the screen, and <b>Teacher notes</b> for the plan, group prompts, music and access ideas. Lessons marked Optional are the ones to skip when the calendar gets tight. The <a href="overview.html">unit overview</a> has the weekly routine, the Class Phrase, access for everyone and the culminating task.</p>
 {secs}</main></body></html>'''
 
 
 ROUTINE = [
     ('Setup', '3 min', 'Desks to the perimeter. Class stands in 3 circles of about 10.'),
-    ('Circle', '7 min', 'A familiar game with a dance twist, then a game that teaches the week’s focus. From Lesson 5, end with the Class Phrase.'),
+    ('Circle', '7 min', 'Lessons 1–4: a familiar game with a dance twist, then a game that teaches the week’s focus. From Lesson 5: the Class Phrase is the warm-up (about 3 min), then one focus game (about 4 min). No third activity, so Build and Sharing keep their time.'),
     ('Challenge', '3 min', 'Goal and success criteria on the board. Demo under 60 seconds. Run the randomizer; groups have 10 seconds to get to their spot. Give each group its prompt by number.'),
     ('Build', '15 min', 'Call the build steps out loud as they work. One coaching tip per group. Watch your 5–8 spotlight students.'),
     ('Sharing', '9 min', 'Last practice (2 min), share (5 min), close (2 min): name 2 great moments. Say what you saw, not who did it, if a student would be uncomfortable being named.'),
@@ -104,6 +104,17 @@ SHARING = [
     ('Everyone at once', 'All groups dance at the same time, twice. No audience.'),
 ]
 
+ACCESS = [
+    ('Any body, any level', 'Every move can be done standing, seated, in place or with arms only. A wheelchair path is a pathway. Small and slow are full answers.'),
+    ('No contact', 'No touching, lifts or leaning on each other. Shapes connect through space.'),
+    ('Roles', 'Counter (calls or shows the counts), Outside Eye (watches and directs), Music (cues the track). Roles rotate, and everyone dances at least part of the piece.'),
+    ('Opt-in only', 'Solos, being named, and leading are always a choice. There is no filming. A student who needs a break watches and gives feedback, then rejoins.'),
+    ('See it, don’t just hear it', 'Demo every task. Keep a dance word wall with simple pictures (levels, pathway, tempo, energy, unison, canon, motif). Give groups a count sheet: 8 boxes per eight-count.'),
+    ('Predictable', 'Same routine every week. Give a 1-minute warning before groups and before sharing. Keep a calm spot in the room and the volume moderate.'),
+    ('Ramadan', 'Expected about February 8 to March 9, 2027, so it likely overlaps the first 4–5 lessons. Offer lower-energy versions (half time, smaller moves, the Outside Eye role) without singling anyone out.'),
+    ('Respect', 'No one plays a group of people they don’t belong to, or mimics an accent, a disability or a classmate. Students share dances from their own cultures only if they offer.'),
+]
+
 EXPECT = [
     ('A1 Creating and Presenting', 'Create dance pieces using the elements of dance (body, space, time, energy, relationship) and choreographic forms to communicate feelings, ideas and stories.'),
     ('A2 Reflecting, Responding and Analysing', 'Respond to dance pieces and experiences, describe how the elements create meaning, and name strengths and next steps.'),
@@ -114,6 +125,7 @@ EXPECT = [
 def overview_page():
     routine = ''.join(f'<div class="prow"><dt>{esc(a)}<br><span class="mins">{esc(b)}</span></dt><dd>{esc(c)}</dd></div>' for a, b, c in ROUTINE)
     sharing = ''.join(f'<div class="prow"><dt>{esc(a)}</dt><dd>{esc(b)}</dd></div>' for a, b in SHARING)
+    access = ''.join(f'<div class="prow"><dt>{esc(a)}</dt><dd>{esc(b)}</dd></div>' for a, b in ACCESS)
     expect = ''.join(f'<div class="prow"><dt>{esc(a)}</dt><dd>{esc(b)}</dd></div>' for a, b in EXPECT)
     rows = ''
     for i, l in enumerate(LESSONS):
@@ -123,24 +135,26 @@ def overview_page():
     return f'''<!doctype html><html lang="en"><head>{HEAD}<title>Unit overview · Grade 8 Dance</title></head>
 <body class="index-page">{bar_index("Grade 8 Dance")}
 <main class="wrap idx ov"><div class="titlerow"><p class="eyebrow">Dance</p><h1>Unit overview</h1></div>
-<p class="lead">19 lessons, one a week, same routine as drama. Skip a lesson if time runs short: Chance Dance, Dance on Screen and Moving an Idea are the easiest to drop.</p>
+<p class="lead">16 core lessons plus 3 optional ones, one a week, same routine as drama. Once March Break, PA days, holidays, snow days and grad prep come out of February to June, expect about 15–16 dance periods, so plan on the core lessons and add Chance Dance, Social &amp; Line Dance or Story in Motion when you have a spare week. No Class Phrase step and no culminating step lives in an optional lesson, so skipping one breaks nothing.</p>
 
 <section class="sec"><h2>Weekly routine (40 min)</h2><dl class="plan">{routine}</dl></section>
 
 <section class="sec"><h2>The Class Phrase</h2>
-<p>The class goal, like Ensemble Count in drama. Lesson 5 teaches eight-count 1. Lessons 6–12 each add one eight-count, taken from a move you saw in the last lesson’s sharing. By Lesson 12 the phrase is 8 eight-counts long; after that it gets polished. At the showcase the whole class dances it together, all at once, with no audience.</p></section>
+<p>The class goal, like Ensemble Count in drama. It is 4 eight-counts (32 counts), short enough to remember from one week to the next. Lesson 5 teaches eight-count 1, and Lessons 6, 7 and 8 each add one, taken from a move you saw in the last lesson’s sharing. From then on it is the warm-up at the start of every Circle: run it, then try it at half time, facing a new wall, or with a sharper ending. Pick one instrumental track for it and keep it all unit. At the showcase the whole class dances it together, all at once, with no audience.</p></section>
+
+<section class="sec"><h2>Access for everyone</h2><dl class="plan">{access}</dl><p>Each lesson’s Teacher notes have a “For everyone” line with an idea for that lesson.</p></section>
 
 <section class="sec"><h2>Sharing formats</h2><p>Low-key only: no solos unless a student chooses one, and no whole-class performances. Use carousels with a reluctant class.</p><dl class="plan">{sharing}</dl></section>
 
 <section class="sec"><h2>Culminating task: Dance for Change</h2>
-<p>Random groups devise a 60–90 second dance about an issue that matters to our community (Lesson 17), refine it with peer feedback (Lesson 18), and share it in a half-and-half carousel (Lesson 19).</p>
+<p>Random groups devise a 30–45 second dance (8–12 eight-counts) about an issue that matters to them (Lesson 17), refine it with peer feedback (Lesson 18), and share it in a half-and-half carousel (Lesson 19). Groups bring their own issue first, with your approval, and the list in Lesson 17 is the backup. They build from moves they already own (the Class Phrase, their motif, gesture phrases), so nobody starts from zero.</p>
 <dl class="plan"><div class="prow"><dt>A1</dt><dd>Beginning, middle and end; at least 2 choreography tools; music that supports the message.</dd></div>
 <div class="prow"><dt>A2</dt><dd>Feedback that names a dance term and its effect; a personal strength and goal.</dd></div>
 <div class="prow"><dt>A3</dt><dd>Choices that draw on forms from the unit (social, street, screen, community dance).</dd></div></dl></section>
 
-<section class="sec"><h2>Assessment</h2><p>No exit ticket. Each lesson, spotlight 5–8 students per class using the Spotlight line in the Teacher notes, and track it by overall expectation.</p></section>
+<section class="sec"><h2>Assessment</h2><p>No exit ticket. Each lesson, spotlight 5–8 students per class using the Spotlight line in the Teacher notes, and track it by overall expectation. Assess choices, clarity and collaboration, never flexibility, strength or how “good a dancer” someone looks.</p></section>
 
-<section class="sec"><h2>Music</h2><p>Each lesson’s Teacher notes suggest songs. Always play the clean version and preview it first. Any song with a steady beat works if a suggestion isn’t available.</p></section>
+<section class="sec"><h2>Music</h2><p>Mostly instrumentals: film and game scores, electronic and lo-fi beats, and a few classical pieces. Without lyrics, students lock into the beat instead of feeling they have to perform the words, and nothing reads as a little-kid song. Preview everything, and play the clean version of any song with lyrics. Students can suggest tracks; you approve them.</p></section>
 
 <section class="sec"><h2>Ontario Grade 8 Dance (Arts, 2009)</h2><dl class="plan">{expect}</dl>
 <table class="map"><thead><tr><th>#</th><th>Lesson</th><th>Section</th><th>A1</th><th>A2</th><th>A3</th></tr></thead><tbody>{rows}</tbody></table></section>
@@ -158,6 +172,7 @@ EXTRA_CSS = '''
 .map td.ck{text-align:center;color:var(--orange);font-weight:700}
 .map a{color:var(--navy)}
 .lead a{color:var(--orange);font-weight:700}
+.lcard h3 .opt{display:inline-block;margin-left:8px;padding:1px 8px;border-radius:10px;background:#efe6d6;color:#5b5f7a;font-size:13px;font-weight:600;vertical-align:middle}
 @media (max-width:700px){.ov .prow{flex-direction:column;gap:2px}.ov .prow dt{flex:none}}
 '''
 
