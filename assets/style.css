@@ -112,3 +112,7 @@ body.split .rpanel{flex:none;height:75vh;border-left:0;border-top:3px solid var(
 .map{font-size:15px}
 .map th,.map td{padding:6px 6px}
 }
+/* clips: links under the lesson plan */
+.clips ul{margin:6px 0 0;padding-left:22px}
+.clips li{margin:0 0 6px;line-height:1.4}
+.clips a{color:#3b3fb8;font-weight:600;text-decoration:underline}
