@@ -3,6 +3,7 @@
 # groups (hint, [8 prompts]) or None, plan [(row label, text)], ex (Ontario Dance A1/A2/A3).
 # spec = Grade 8 specific expectations the lesson works on most ('' = it builds the fundamental concepts).
 # opt=True marks an optional lesson to skip when time runs short.
+# clips = optional [(title, url, note)] shown as links under the lesson plan; preview before class.
 
 SECT = [
     ('Foundations', 'Shapes, pathways, tempo, energy and moving together, built on drama you already know: tableau, blocking, slow motion, tension and chorus.'),
@@ -241,14 +242,17 @@ dict(id='line-dance', sec=2, title='Social & Line Dance', ex='A1, A3', spec='A3.
         'Practise calling it out, then run it with music.'],
  groups=('Events your line dance is for', ['The Grad Party', 'The Hockey Win', 'The Block Party', 'The Wedding', 'The Winter Carnival', 'The Team Warm-Up', 'The Halftime Show', 'The Flash Mob']),
  plan=[('Drama link', 'You don’t have to be the dance expert today. Let a video teach the steps and dance it with them, or hand the calling to a student who knows line dances. Frame it like a scene: what is the event, and who is there?'),
-       ('Circle', 'Class Phrase warm-up. Learn One: play a line dance tutorial video (you choose and preview it) and follow it with the class, everyone facing the same wall. Or call the steps yourself: 4 step-touches, grapevine right and left, 4 heel taps, quarter turn. Say: “Line dances, square dances and dance trends are made for joining in, not for watching. The repeat lets everyone catch up.”'),
+       ('Circle', 'Class Phrase warm-up. Learn One: play a line dance tutorial video (see Clips below; preview it first) and follow it with the class, everyone facing the same wall. Or call the steps yourself: 4 step-touches, grapevine right and left, 4 heel taps, quarter turn. Say: “Line dances, square dances and dance trends are made for joining in, not for watching. The repeat lets everyone catch up.”'),
        ('Challenge', 'a 4 eight-count line dance anyone could learn, ending with a quarter turn. The line dance from the Circle is the demo.'),
        ('Build', 'pick 4 eight-counts of steps; add the quarter turn; practise calling it, then run it with music.'),
        ('Coaching', '“Could someone learn this in one minute?” · “Where’s your quarter turn?” · “Call the step before you do it.”'),
        ('Spotlight', 'steps on the beat, a clear structure, teaching or calling.'),
        ('Sharing', 'group swap with teaching. Pairs of groups teach each other their line dance (about 1 minute each), then both groups dance it together. Swap.'),
        ('Music', 'Any instrumental funk or country track with a steady medium beat. Use the Cupid Shuffle only if the class asks for it.'),
-       ('For everyone', 'every step has an in-place version: tap instead of step, arms instead of feet. Callers can call from the side.')]),
+       ('For everyone', 'every step has an in-place version: tap instead of step, arms instead of feet. Callers can call from the side.')],
+ clips=[('Electric Slide: Line Dance Tutorial (YouTube)', 'https://www.youtube.com/watch?v=oYdUlSRPT6w', 'a step-by-step teach'),
+        ('Electric Slide Tutorial: Beginner Line Dance (YouTube)', 'https://www.youtube.com/watch?v=fnwokK2yDNQ', 'backup teach'),
+        ('Line dance steps handout (Alberta Education, PDF)', 'https://education.alberta.ca/media/3402228/physicaleducationonline/TeacherResources/ToolBox/a_10_12/a_12_10.pdf', 'written counts for the Electric Slide and 7 more, if you call it yourself')]),
 
 dict(id='street-dance', sec=2, title='Street Dance Roots', ex='A1, A3', spec='A3.1, A3.2',
  goal='Today we learn where hip hop dance comes from, and dance together in a cypher.',
@@ -260,7 +264,7 @@ dict(id='street-dance', sec=2, title='Street Dance Roots', ex='A1, A3', spec='A3
         'Pick the moves you’ll add: in pairs or as a whole group.',
         'Run the cypher with music, then switch the order.'],
  groups=('Moves to borrow from (pick 2)', ['The Running Man', 'Toprock', 'The Wave Arms', 'The Freeze', 'Step-Touch with Attitude', 'The Robot', 'The Shuffle', 'The Point']),
- plan=[('Prep', 'one short clip of a breaking cypher or battle (breaking was an Olympic sport at Paris 2024); you choose it and preview it.'),
+ plan=[('Prep', 'one short clip of a breaking battle (breaking was an Olympic sport at Paris 2024). Canada’s Phil Wizard won gold; see Clips below. Preview it first.'),
        ('Drama link', 'Let the clip be the expert. Your job is the history and the culture of support, not the moves; students who dance can model the groove. Treat the cypher like a drama circle: everyone in it is part of the scene, and nobody is just an audience.'),
        ('Circle', 'Class Phrase warm-up, with a bounce. Bounce and Rock: with the music, everyone finds the down bounce, then the rock, shifting side to side. Show the clip. Say: “Hip hop started at block parties in the Bronx, New York, in the 1970s, in Black and Latino communities. DJs looped the drum break of a song, and b-boys and b-girls danced to it in a circle called a cypher. A cypher is about supporting each other, not putting anyone down.”'),
        ('Challenge', 'a group cypher: keep the groove, take turns adding an 8-count move in the middle, in pairs or as a whole group. Solo turns are opt-in only, and nobody is asked to take one. Demo: you groove with 3 volunteers, and two of them step in together for one move.'),
@@ -271,7 +275,9 @@ dict(id='street-dance', sec=2, title='Street Dance Roots', ex='A1, A3', spec='A3
        ('Background', 'for the closing talk. In the 1970s the South Bronx had lost many jobs and homes, and youth programs had been cut. A block party in a park was free, and a DJ with speakers gave young people a place and a voice of their own. That is how money, politics and space shaped a new dance form.'),
        ('Music', '“Apache” (Incredible Bongo Band), an instrumental breakbeat that early b-boys and b-girls danced to.'),
        ('For everyone', 'the groove can be a head nod or a shoulder bounce. Entries are in pairs or as a whole group; solo only by choice.'),
-       ('If it goes wrong', 'a battle turns into put-downs → “Freeze. In a cypher you hype each other up. Show me only supportive reactions.”')]),
+       ('If it goes wrong', 'a battle turns into put-downs → “Freeze. In a cypher you hype each other up. Show me only supportive reactions.”')],
+ clips=[('Phil Wizard wins Olympic gold in breaking, Paris 2024 (Olympics.com)', 'https://olympics.com/en/paris-2024/videos/paris-2024-breaking-b-boy-gold-phil-wizard-highlights', 'Canadian b-boy, battle highlights'),
+        ('B-Boys bronze medal battle, Paris 2024 (Olympics.com)', 'https://olympics.com/en/paris-2024/videos/breaking-b-boys-bronze-medal-battle-victor-paris-2024-highlights', 'backup battle clip')]),
 
 dict(id='dance-on-screen', sec=2, title='Dance on Screen', ex='A1, A2, A3', spec='A1.4, A3.2', opt=True,
  goal='Today we see how music videos and short videos shape dance, and design a dance for a camera.',
@@ -305,7 +311,7 @@ dict(id='community-dance', sec=2, title='Dance Tells Community Stories', ex='A2,
         'Pick one idea from the clips: formation, rhythm, or moving together.',
         'Build 4 eight-counts and run it with music.'],
  groups=('What to celebrate', ['Winter Is Over', 'Grade 8 Grad', 'Our Team Won', 'A New Student Joins', 'The Last Day of School', 'Earth Day', 'Our Community', 'A Big Win for the School']),
- plan=[('Prep', 'pick 2 short clips of different dance forms, for example a powwow dance explained by the dancers or their community, Bhangra, Irish step dance, or a Korean fan dance. Preview each, and choose clips where the community explains its own dance.'),
+ plan=[('Prep', 'pick 2 short clips of different dance forms, for example a powwow dance explained by the dancers or their community, Bhangra, Irish step dance, or a Korean fan dance. Preview each, and choose clips where the community explains its own dance. Suggestions are in Clips below.'),
        ('Drama link', 'This lesson is mostly watching and talking, which you already run well. The clips do the teaching, and your questions do the rest.'),
        ('Circle', 'Class Phrase warm-up. Then watch 2 clips, about 4 minutes in all, in place of the focus game. After each one, partner talk: “What is this dance for: celebration, story, ceremony, or competition? What tells you?” Say: “Every community dances for a reason. When we learn about a dance, we learn about the people.”'),
        ('Challenge', 'a 4 eight-count celebration dance for our school, using one idea from the clips. Demo with 4 volunteers: a circle that moves in and out, as an example of borrowing a formation idea.'),
@@ -315,7 +321,11 @@ dict(id='community-dance', sec=2, title='Dance Tells Community Stories', ex='A2,
        ('Sharing', 'silent gallery walk. Groups 1–4 loop their dance while 5–8 walk silently and guess what’s being celebrated. Switch.'),
        ('Music', 'The clips’ own music while watching; for building, “Heart of Courage” (Two Steps From Hell).'),
        ('For everyone', 'partner talk can be a pointed choice on the board (celebration, story, ceremony, competition) instead of speaking. Students share dances from their own communities only if they offer.'),
-       ('If it goes wrong', 'someone laughs at a clip → pause it: “We’re visitors here. Visitors are curious, not rude. What did you notice?”')]),
+       ('If it goes wrong', 'someone laughs at a clip → pause it: “We’re visitors here. Visitors are curious, not rude. What did you notice?”')],
+ clips=[('Pow-wow dancing styles and meanings (YouTube)', 'https://www.youtube.com/watch?v=MONgmqIpaW8', 'check who explains it before class'),
+        ('WHAT is BHANGRA? From Tradition to Trend (YouTube)', 'https://www.youtube.com/watch?v=Q3EOLq86O7Y', 'Punjabi harvest dance to today'),
+        ('Thunder Bay students share powwow dances (CBC)', 'https://www.cbc.ca/1.7567155', 'Ontario First Nations teens explain hoop, grass, fancy shawl and woodland dance in their own words; photos and audio, good to read aloud'),
+        ('Bhangra: the dance of Punjab (Gurdeep Pandher)', 'https://gurdeep.ca/pages/bhangra', 'a Yukon bhangra teacher on where the dance comes from')]),
 
 # ---------------- Dance for Change ----------------
 dict(id='story-in-motion', sec=3, title='Story in Motion', ex='A1, A2', spec='A2.1, A2.2',

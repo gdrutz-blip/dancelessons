@@ -38,6 +38,11 @@ def render_notes(l):
                 f'<p class="hint">{esc(hint)}</p><ol>{lis}</ol></div>')
     rows = ''.join(f'<div class="prow"><dt>{esc(k)}</dt><dd>{esc(v)}</dd></div>' for k, v in l['plan'])
     out += f'<div class="nblock"><div class="nhead"><h3>Lesson plan</h3></div><dl class="plan">{rows}</dl></div>'
+    if l.get('clips'):
+        lis = ''.join(f'<li><a href="{esc(u, quote=True)}" target="_blank" rel="noopener">{esc(t)}</a>'
+                      f'{(" · " + esc(n)) if n else ""}</li>' for t, u, n in l['clips'])
+        out += (f'<div class="nblock clips"><div class="nhead"><h3>Clips</h3></div>'
+                f'<p class="hint">Preview each one before class. Links open in a new tab.</p><ul>{lis}</ul></div>')
     return out
 
 
